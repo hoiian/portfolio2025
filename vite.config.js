@@ -7,6 +7,10 @@ export default defineConfig({
   plugins: [
     react(),
     viteImagemin({
+      // Preserve the restored WordPress media byte-for-byte.
+      filter: (file) =>
+        !file.replaceAll("\\", "/").includes("/past-works/") &&
+        /\.(png|jpeg|gif|jpg|bmp|svg)$/i.test(file),
       optipng: { optimizationLevel: 7 },
       mozjpeg: { quality: 85 },
       svgo: {
