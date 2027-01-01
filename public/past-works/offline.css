@@ -1,0 +1,47 @@
+/* Recovery patch: only original plugin-dependent visibility and behavior. */
+.offline-restored .offline-reveal{visibility:visible!important}
+.offline-restored .offline-reveal.offline-entering{opacity:0;translate:0 18px}
+.offline-restored .offline-reveal.offline-entered{opacity:1;translate:0 0;transition:opacity .55s ease,translate .55s ease}
+.offline-restored .qodef-qi-animated-text.offline-entered .qodef-e-word,.offline-restored .qodef-qi-animated-text.offline-entered .qodef-e-character{opacity:1;transform:translate(0)}
+.offline-restored .qodef-qi-animated-text:not(.offline-entering):not(.offline-entered) .qodef-e-word{opacity:1;transform:none}
+.offline-restored .qodef-qi-text-marquee .qodef-m-content{overflow:hidden;display:flex;white-space:nowrap}
+.offline-restored .qodef-qi-text-marquee .qodef-m-text{flex:none;display:flex;align-items:center;animation:offline-marquee 30s linear infinite}
+@keyframes offline-marquee{to{transform:translateX(-100%)}}
+.offline-restored .premium-floating-effects-yes.elementor-widget-spacer,
+.offline-restored .premium-floating-effects-yes .jltma-media-image{animation:offline-float var(--offline-float-duration,4s) ease-in-out infinite alternate}
+@keyframes offline-float{from{translate:var(--offline-float-x1,-4px) var(--offline-float-y1,-3px)}to{translate:var(--offline-float-x2,4px) var(--offline-float-y2,3px)}}
+.offline-restored .premium-vscroll-nav-item{cursor:pointer}
+.offline-restored .premium-vscroll-nav-item.offline-current .premium-vscroll-nav-link{opacity:1;font-weight:600}
+.offline-restored [data-premium-element-link]{cursor:pointer}
+.offline-restored .premium-video-box-container video{display:block;max-width:100%;width:100%}
+.offline-restored .premium-video-box-image-container.none{pointer-events:none}
+.offline-restored .jltma-nav-menu__main .menu-item-has-children:hover>ul,.offline-restored .jltma-nav-menu__main .menu-item-has-children:focus-within>ul{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:none!important}
+.offline-restored .jltma-nav-menu__toggle-container.offline-menu-open .jltma-nav-menu__dropdown{display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;height:auto!important}
+.offline-restored .offline-slider{position:relative;overflow:hidden}
+.offline-restored .offline-slider>.swiper-wrapper{display:flex;transition:transform .45s ease}
+.offline-restored .offline-slider .swiper-slide{flex-shrink:0;min-width:0}
+.offline-restored .offline-slider .swiper-button-prev,.offline-restored .offline-slider .swiper-button-next{cursor:pointer;z-index:5}
+.offline-restored .offline-slider .swiper-pagination{z-index:5}
+.offline-restored .offline-slider .offline-slide-control{border:0;border-radius:50%;width:36px;height:36px;background:#fff;color:#333;box-shadow:0 1px 5px #0003;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);font-size:24px;line-height:36px;text-align:center;padding:0;z-index:6}
+.offline-restored .offline-slider .offline-prev{left:8px}.offline-restored .offline-slider .offline-next{right:8px}
+.offline-restored .offline-slider .offline-dots{display:flex;justify-content:center;gap:6px;padding:8px}
+.offline-restored .offline-slider .offline-dots button{width:8px;height:8px;border:0;padding:0;background:#bbb;border-radius:50%;cursor:pointer}
+.offline-restored .offline-slider .offline-dots button.active{background:#222}
+.offline-restored .offline-compare{position:relative;display:block;overflow:hidden}
+.offline-restored .offline-compare>img{display:block;width:100%!important;height:auto!important;max-width:none!important}
+.offline-restored .offline-compare>img+img{position:absolute;inset:0;height:100%!important;object-fit:cover;clip-path:inset(0 0 0 var(--offline-compare,50%))}
+.offline-restored .offline-compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:8}
+.offline-restored .offline-compare .offline-compare-line{position:absolute;left:var(--offline-compare,50%);top:0;bottom:0;width:2px;background:white;box-shadow:0 0 2px #0008;pointer-events:none;z-index:5}
+.offline-restored .offline-compare-line:after{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:white;color:#222;width:34px;height:34px;display:grid;place-items:center}
+.offline-compare-label{position:absolute;top:12px;padding:4px 9px;border-radius:3px;background:#0008;color:white;font:12px Arial;pointer-events:none;z-index:4}.offline-compare-label.before{left:12px}.offline-compare-label.after{right:12px}
+.offline-lightbox{position:fixed;inset:0;background:#000d;display:grid;place-items:center;z-index:999999;cursor:zoom-out;padding:30px}.offline-lightbox img{max-width:96vw;max-height:90vh;object-fit:contain}.offline-lightbox button{position:absolute;right:20px;top:15px;color:white;background:transparent;border:0;font-size:36px;cursor:pointer}
+.offline-embed-link{display:grid;place-items:center;min-height:100px;text-decoration:underline}
+.offline-restored .premium-svg-draw svg{visibility:visible!important}
+@media(prefers-reduced-motion:reduce){.offline-restored *{animation-duration:0s!important;transition-duration:0s!important}}
+
+/* Contain oversized decorative elements without creating a scroll container. */
+html, body.offline-restored { overflow-x: clip; }
+.elementor-wrapper .offline-embed-link {
+ position:absolute; bottom:12px; right:12px; min-height:0;
+ padding:6px 12px; border-radius:6px; color:white; background:#000b; z-index:2;
+}
